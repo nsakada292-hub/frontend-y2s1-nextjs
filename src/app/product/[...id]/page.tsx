@@ -1,6 +1,7 @@
 import { ProductDetailComponent } from "@/components/products/detail/ProductDetailComponent";
 // category card list, rendered under the product detail
 import ProductCategoryCardListComponent from "@/components/products/ProductCategoryCardListComponent";
+import CategoryProductListComponent from "@/components/swr/CategoryProductListComponent";
 import { Suspense } from "react";
 
 
@@ -27,6 +28,11 @@ export default async function ProductDetailPage(
     <Suspense fallback={<h1>Loading...</h1>}>
       <ProductDetailComponent product={getSingleProduct}/>
       <ProductCategoryCardListComponent products={getCategoryProducts}/>
+
+      {/* All category data will display here */}
+      <h1 className="text-2xl">Products Categories</h1>
+      <CategoryProductListComponent/>
+
     </Suspense>
   )
 }

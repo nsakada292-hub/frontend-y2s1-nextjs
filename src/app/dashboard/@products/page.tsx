@@ -7,5 +7,7 @@ import CategoryProductListComponent from '@/components/swr/CategoryProductListCo
 import React, { Suspense } from 'react'
 
 export default async function ProductSlot(){
-    return <ProductPage/>
+    return (
+        <ProductPage/>
+      )
 }

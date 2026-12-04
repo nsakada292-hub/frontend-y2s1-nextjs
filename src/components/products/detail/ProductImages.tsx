@@ -1,10 +1,21 @@
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { ProductImagesProps } from "./product-detail";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import Image from "next/image";
 
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+
+import { ProductImagesProps } from "./product-detail";
 
 export const ProductImages = ({ images }: ProductImagesProps) => {
+  if (!images?.length) {
+    return <p className="text-muted-foreground">No images available</p>;
+  }
+
   return (
     <Carousel
       opts={{
@@ -24,7 +35,7 @@ export const ProductImages = ({ images }: ProductImagesProps) => {
             <AspectRatio ratio={1} className="overflow-hidden rounded-lg">
               <Image
                 src={img}
-                alt={"product-img"}
+                alt="product-img"
                 width={500}
                 height={500}
                 className="block size-full object-cover object-center"

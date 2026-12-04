@@ -53,8 +53,8 @@ const ProductDetailComponent = ({
                   </h1>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
                     <Reviews
-                      rate={rating}
-                      totalReviewers={reviews.length}
+                      rate={rating ?? 0}
+                      totalReviewers={reviews?.length ?? 0}
                     />
                     <Badge variant="secondary">
                       <CircleCheck />

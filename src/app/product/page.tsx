@@ -22,7 +22,7 @@ const getAllProduct = () => fetch(`${process.env.DUMMY_API_URL}/product`)
 // ------------------------------------------------------------------------------------------------------
 
 
-export default function ProductPage() {
+export default function ModalProductById() {
 
   const productList = getAllProduct();
 

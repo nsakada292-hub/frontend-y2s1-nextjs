@@ -13,10 +13,9 @@ import { ProductForm } from "./ProductForm";
 import { ProductInfo } from "./ProductInfo";
 import { use } from "react";
 import { PriceValue } from "../price";
-import ProductCardListComponent from "../ProductCardListComponent";
 
 
-interface ProductDetailResponse {
+export interface ProductDetailResponse {
   title: string;
   description: string;
   category: string;
@@ -28,9 +27,9 @@ interface ProductDetailResponse {
 }
 
 const ProductDetailComponent = ({
-  product,
+  product, n
 }: {
-  product: Promise<ProductDetailResponse>
+  product: Promise<ProductDetailResponse>, n: number
 }) => {
 
   const singleProduct = use(product);
@@ -40,7 +39,7 @@ const ProductDetailComponent = ({
   return (
     <section className={cn("py-32")}>
       <div className="container">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className={`grid grid-cols-1 gap-8 lg:grid-cols-${n} lg:gap-12`}>
           <div>
             <ProductImages images={images} />
           </div>
@@ -53,8 +52,8 @@ const ProductDetailComponent = ({
                   </h1>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
                     <Reviews
-                      rate={rating ?? 0}
-                      totalReviewers={reviews?.length ?? 0}
+                      rate={rating}
+                      totalReviewers={reviews.length}
                     />
                     <Badge variant="secondary">
                       <CircleCheck />
@@ -118,9 +117,6 @@ const ProductDetailComponent = ({
           </div>
         </div>
       </div>
-
-
-      {/* <ProductCardListComponent/> */}
     </section>
   );
 };
